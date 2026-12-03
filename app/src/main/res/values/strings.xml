@@ -1,0 +1,16 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="Typos">
+    <string name="app_name">ContabCards</string>
+    <string name="course_title">Introdução à Análise Científica em Contabilidade</string>
+    <string name="course_professor_info">Profª Maria das Graças Teixeira • Aulas 03/10 e 23/10</string>
+    <string name="nav_home">Teorias</string>
+    <string name="nav_flashcards">Flashcards</string>
+    <string name="nav_quiz">Simulado</string>
+    <string name="nav_progress">Progresso</string>
+    <string name="search_theories_hint">Buscar teoria, autor ou conceito…</string>
+    <string name="action_back">Voltar</string>
+    <string name="action_copy_summary">Copiar explicação</string>
+    <string name="msg_copied_clipboard">Explicação copiada para a área de transferência</string>
+    <string name="cd_hero_illustration">Ilustração editorial com livro contábil, flashcards e diagramas científicos</string>
+    <string name="cd_bookmark_toggle">Alternar favorito</string>
+    <string name="cd_flip_card">Virar flashcard</string>
+</resources>

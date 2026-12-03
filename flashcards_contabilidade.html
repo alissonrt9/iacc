@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContabCards • Introdução à Análise Científica em Contabilidade</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-soft: #f2ece1;
+      --text: #18201d;
+      --text-muted: #52605a;
+      --border: #dfd6c7;
+      --primary: #14453d;
+      --primary-soft: #d7ece6;
+      --primary-text: #0c2c27;
+      --accent: #b85d3b;
+      --accent-soft: #fce3da;
+      --gold: #a97617;
+      --gold-soft: #fbf0d3;
+      --success: #1b744d;
+      --success-soft: #d7f2e4;
+      --danger: #b42318;
+      --danger-soft: #fee4e2;
+      --shadow: 0 12px 30px rgba(20, 69, 61, 0.08);
+      --radius: 18px;
+    }
+
+    body.dark {
+      --bg: #111615;
+      --surface: #1a211f;
+      --surface-soft: #232d2a;
+      --text: #edf1ee;
+      --text-muted: #a8b5af;
+      --border: #2f3b37;
+      --primary: #6fd0b9;
+      --primary-soft: #1a473e;
+      --primary-text: #d7f5ed;
+      --accent: #f09d7e;
+      --accent-soft: #4c2618;
+      --gold: #e7be62;
+      --gold-soft: #45330a;
+      --success: #5fd39b;
+      --success-soft: #143d2b;
+      --danger: #f97066;
+      --danger-soft: #4c1b18;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    body.dark .btn-primary {
+      color: #092620;
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    body.dark .btn-success {
+      color: #072719;
+    }
+
+    .btn-review {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-ghost {
+      background: transparent;
+    }
+
+    /* Progress Bar */
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Controls: Search & Filters */
+    .controls {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 92px 12px 40px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      min-height: 48px;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 1rem;
+    }
+
+    .shortcut-hint {
+      position: absolute;
+      right: 12px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 64px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 6px;
+      display: none;
+    }
+
+    .clear-search.visible {
+      display: inline-flex;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    select.theory-select {
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 40px;
+      max-width: 100%;
+    }
+
+    /* Flashcard Stage */
+    .stage-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .card-perspective {
+      perspective: 1400px;
+      margin-bottom: 16px;
+    }
+
+    .flashcard {
+      position: relative;
+      width: 100%;
+      min-height: 370px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .card-face.back {
+      transform: rotateY(180deg);
+      border-color: var(--primary);
+      cursor: default;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-topic {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    .badge-side {
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .badge-mastered {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .theory-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .front-question {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.3rem, 2.8vw, 1.75rem);
+      line-height: 1.38;
+      margin: 10px 0 auto;
+      color: var(--text);
+    }
+
+    .card-footer-hint {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Back structured blocks */
+    .back-blocks {
+      display: grid;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .answer-block {
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .answer-block.direct {
+      border-left: 4px solid var(--primary);
+    }
+
+    .answer-block.example {
+      border-left: 4px solid var(--success);
+    }
+
+    .answer-block.alert {
+      border-left: 4px solid var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .block-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    .answer-block.alert .block-title {
+      color: var(--gold);
+    }
+
+    .block-text {
+      font-size: 1rem;
+      margin: 0;
+      color: var(--text);
+    }
+
+    /* Navigation & Rating Bar */
+    .deck-controls {
+      display: grid;
+      gap: 12px;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .review-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .review-row.hidden {
+      display: none;
+    }
+
+    .kbd-guide {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    kbd {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.78rem;
+      font-family: inherit;
+    }
+
+    /* Quick Summary List Mode */
+    .list-view {
+      display: grid;
+      gap: 14px;
+    }
+
+    .list-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 12px;
+    }
+
+    .list-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .list-question {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .search-row {
+        grid-template-columns: 1fr;
+      }
+      .review-row {
+        grid-template-columns: 1fr;
+      }
+      .flashcard {
+        min-height: 420px;
+      }
+      .card-face {
+        padding: 20px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>ContabCards • Análise Científica</h1>
+        <p>Profª Maria das Graças Teixeira • Aulas 03/10 e 23/10 (19 Teorias)</p>
+      </div>
+      <div class="top-actions">
+        <button id="toggleModeBtn" class="btn btn-primary" type="button">
+          📋 Resumo Rápido
+        </button>
+        <button id="themeBtn" class="btn" type="button" aria-label="Alternar tema claro ou escuro">
+          🌙 Modo Escuro
+        </button>
+      </div>
+    </header>
+
+    <section class="progress-card" aria-label="Progresso de estudo">
+      <div class="progress-header">
+        <span id="progressText">0 de 57 cards dominados (0%)</span>
+        <button id="resetProgressBtn" class="btn btn-ghost" style="min-height:32px;padding:4px 10px;font-size:0.82rem;" type="button">
+          ↺ Zerar progresso
+        </button>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Filtros e busca">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Buscar palavra-chave, teoria, autor ou conceito…"
+            aria-label="Buscar flashcards"
+          />
+          <button id="clearSearchBtn" class="clear-search" type="button" title="Limpar busca">✕</button>
+          <span class="shortcut-hint">Ctrl+F</span>
+        </div>
+        <select id="theorySelect" class="theory-select" aria-label="Filtrar por teoria específica">
+          <option value="all">Todas as 19 teorias</option>
+        </select>
+      </div>
+
+      <div id="topicChips" class="filter-row" role="group" aria-label="Filtrar por eixo temático"></div>
+    </section>
+
+    <main id="flashcardStage">
+      <div class="stage-meta">
+        <span id="cardCounter">Card 1 de 57</span>
+        <span id="queueInfo">Na fila: 57</span>
+      </div>
+
+      <div class="card-perspective">
+        <div id="flashcard" class="flashcard" tabindex="0" role="button" aria-label="Flashcard interativo, clique ou pressione espaço para virar">
+          <div class="card-face front">
+            <div>
+              <div class="card-badges">
+                <span id="frontTopicBadge" class="badge badge-topic">Eixo</span>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <span id="frontMasteredBadge" class="badge badge-mastered" style="display:none;">✓ Dominado</span>
+                  <span class="badge badge-side">Frente</span>
+                </div>
+              </div>
+              <div id="frontTheoryName" class="theory-label">Teoria</div>
+              <h2 id="frontQuestion" class="front-question">Pergunta</h2>
+            </div>
+            <div class="card-footer-hint">
+              <span>Toque no card ou pressione <kbd>Espaço</kbd> para ver a resposta</span>
+              <span id="frontCardId">#01</span>
+            </div>
+          </div>
+
+          <div class="card-face back">
+            <div>
+              <div class="card-badges">
+                <span id="backTopicBadge" class="badge badge-topic">Eixo</span>
+                <span class="badge badge-side">Verso</span>
+              </div>
+              <div id="backTheoryName" class="theory-label">Teoria</div>
+              <div class="back-blocks">
+                <div class="answer-block direct">
+                  <div class="block-title">1. Resposta Direta</div>
+                  <p id="backDirect" class="block-text"></p>
+                </div>
+                <div class="answer-block example">
+                  <div class="block-title">2. Na Prática (Exemplo)</div>
+                  <p id="backExample" class="block-text"></p>
+                </div>
+                <div id="backAlertBox" class="answer-block alert">
+                  <div class="block-title">3. Ponto de Atenção / Pegadinha</div>
+                  <p id="backAlert" class="block-text"></p>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer-hint">
+              <span>Use os botões abaixo para registrar sua revisão</span>
+              <button id="flipBackBtn" class="btn btn-ghost" style="min-height:32px;padding:4px 10px;font-size:0.82rem;" type="button">
+                ↻ Ver pergunta
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck-controls">
+        <div id="reviewRow" class="review-row hidden">
+          <button id="reviewAgainBtn" class="btn btn-review" type="button">
+            🔁 Não entendi / Revisar depois
+          </button>
+          <button id="masteredBtn" class="btn btn-success" type="button">
+            ✅ Dominei
+          </button>
+        </div>
+
+        <div class="nav-row">
+          <button id="prevBtn" class="btn" type="button">← Anterior</button>
+          <button id="flipBtn" class="btn btn-primary" type="button">Virar Card (Espaço)</button>
+          <button id="nextBtn" class="btn" type="button">Próximo →</button>
+        </div>
+
+        <div class="kbd-guide">
+          Atalhos: <kbd>Espaço</kbd> virar • <kbd>←</kbd> / <kbd>→</kbd> navegar • <kbd>Ctrl</kbd>+<kbd>F</kbd> buscar
+        </div>
+      </div>
+    </main>
+
+    <section id="listView" class="list-view" style="display:none;" aria-label="Modo Resumo Rápido"></main>
+  </div>
+
+  <script>
+    const TOPICS = [
+      { id: "all", label: "Todos os Eixos" },
+      { id: "economia", label: "Economia & Contratos" },
+      { id: "sociedade", label: "Sociedade & Instituições" },
+      { id: "organizacao", label: "Organização & Cultura" },
+      { id: "critica", label: "Crítica & Evolução" }
+    ];
+
+    const THEORIES = [
+      { id: 1, name: "1. Teoria Positiva da Contabilidade", topic: "economia" },
+      { id: 2, name: "2. Teoria da Agência", topic: "economia" },
+      { id: 3, name: "3. Teoria da Sinalização", topic: "economia" },
+      { id: 4, name: "4. Teoria dos Stakeholders", topic: "sociedade" },
+      { id: 5, name: "5. Teoria da Legitimidade", topic: "sociedade" },
+      { id: 6, name: "6. Teoria Institucional", topic: "sociedade" },
+      { id: 7, name: "7. Teoria da Contingência", topic: "organizacao" },
+      { id: 8, name: "8. Teoria da Escolha e Utilidade da Informação", topic: "economia" },
+      { id: 9, name: "9. Teoria da Informação e Assimetria Informacional", topic: "economia" },
+      { id: 10, name: "10. Teoria da Estruturação", topic: "organizacao" },
+      { id: 11, name: "11. Teoria da Divulgação (Disclosure Theory)", topic: "economia" },
+      { id: 12, name: "12. Teoria Crítica e abordagens político-econômicas", topic: "critica" },
+      { id: 13, name: "13. Teoria dos Custos de Transação", topic: "economia" },
+      { id: 14, name: "14. Teoria da Dependência de Recursos", topic: "sociedade" },
+      { id: 15, name: "15. Teoria Comportamental", topic: "organizacao" },
+      { id: 16, name: "16. Teoria da Cultura Organizacional", topic: "organizacao" },
+      { id: 17, name: "17. Teoria da Riqueza dos Acionistas", topic: "economia" },
+      { id: 18, name: "18. Teoria da Contabilidade Social e Ambiental", topic: "sociedade" },
+      { id: 19, name: "19. Teoria Evolucionária", topic: "critica" }
+    ];
+
+    const CARDS = [
+      // 1. Teoria Positiva da Contabilidade
+      {
+        id: 1, theoryId: 1, topic: "economia",
+        q: "Qual a diferença entre a abordagem Normativa e a Teoria Positiva da Contabilidade?",
+        direct: "A teoria normativa diz como a contabilidade DEVERIA ser feita; já a Teoria Positiva (Watts & Zimmerman) busca explicar e prever como os gestores REALMENTE escolhem métodos contábeis.",
+        example: "Em vez de debater qual método de depreciação é ideal no papel, o pesquisador positivista observa por que diretores escolheram a depreciação linear na prática.",
+        alert: "'Positiva' aqui não significa 'otimista' ou 'boa', mas sim científica e baseada em fatos observáveis (o que É, e não o que DEVERIA ser)."
+      },
+      {
+        id: 2, theoryId: 1, topic: "economia",
+        q: "Quais são as 3 hipóteses clássicas que explicam as escolhas dos gestores na Teoria Positiva?",
+        direct: "São a Hipótese do Plano de Bônus, a do Grau de Endividamento (covenants) e a dos Custos Políticos.",
+        example: "Se o bônus do diretor depende do lucro do ano, ele tende a escolher práticas contábeis que antecipem receitas e aumentem o lucro atual.",
+        alert: "Atenção ao sinal oposto: bônus e endividamento costumam puxar o lucro para CIMA, enquanto custos políticos puxam o lucro reportado para BAIXO."
+      },
+      {
+        id: 3, theoryId: 1, topic: "economia",
+        q: "O que acontece se uma empresa muito grande e visível lucrar demais, segundo a hipótese dos Custos Políticos?",
+        direct: "Ela tende a escolher critérios contábeis que reduzam ou adiem o lucro exibido no balanço para evitar impostos extras, regulação severa ou pressão política.",
+        example: "Uma gigante do setor de energia reconhece provisões mais conservadoras e acelera despesas permitidas para não parecer ter 'lucro abusivo' perante o governo.",
+        alert: "Não confunda custos políticos com multas comuns: trata-se da visibilidade pública que atrai tributação, greves ou intervenção estatal."
+      },
+
+      // 2. Teoria da Agência
+      {
+        id: 4, theoryId: 2, topic: "economia",
+        q: "Quem é o 'Principal' e quem é o 'Agente' na Teoria da Agência (Jensen & Meckling)?",
+        direct: "O Principal é o dono que delega o comando (ex.: acionista), e o Agente é quem administra em nome dele (ex.: diretor executivo).",
+        example: "Os sócios contratam um CEO para gerir a empresa no dia a dia: os sócios são o Principal e o CEO é o Agente.",
+        alert: "O conflito surge porque o Agente pode priorizar mordomias, poder ou bônus de curto prazo em vez do interesse do Principal."
+      },
+      {
+        id: 5, theoryId: 2, topic: "economia",
+        q: "Quais são os 3 tipos de 'custos de agência'?",
+        direct: "1) Custos de monitoramento (auditoria, controles); 2) Custos de vinculação/garantia do agente (bonding); e 3) Perda residual (prejuízo que ainda sobra por interesses divergentes).",
+        example: "Pagar uma auditoria externa é custo de monitoramento; o diretor assinar cláusula de não concorrência ou prestação de contas detalhada é custo de vinculação.",
+        alert: "Mesmo com muita auditoria, quase sempre sobra alguma diferença entre a decisão ideal e a real: essa sobra é a 'perda residual'."
+      },
+      {
+        id: 6, theoryId: 2, topic: "economia",
+        q: "Para que serve a Contabilidade dentro da Teoria da Agência?",
+        direct: "Ela reduz o conflito de interesses ao fornecer números auditáveis para vigiar o gestor e calcular sua remuneração variável com segurança.",
+        example: "O contrato do diretor amarra sua premiação ao EBITDA auditado, evitando que ele manipule metas subjetivas.",
+        alert: "Sem contabilidade confiável, contratos de incentivo falham porque o gestor controla os próprios números."
+      },
+
+      // 3. Teoria da Sinalização
+      {
+        id: 7, theoryId: 3, topic: "economia",
+        q: "O que torna um 'sinal' realmente confiável para o mercado na Teoria da Sinalização?",
+        direct: "O sinal precisa custar caro ou ser difícil de imitar; caso contrário, empresas ruins copiariam o gesto e o sinal perderia valor.",
+        example: "Prometer 'somos uma ótima empresa' em anúncio não custa nada; contratar uma auditoria rigorosa (Big Four) custa caro e sinaliza solidez.",
+        alert: "Não basta comunicar: sem custo real de emissão, a mensagem é 'conversa barata' (cheap talk) e o mercado ignora."
+      },
+      {
+        id: 8, theoryId: 3, topic: "economia",
+        q: "Por que pagar dividendos constantes pode funcionar como um sinal contábil/financeiro?",
+        direct: "Porque só empresas com geração de caixa real e sustentável conseguem pagar dinheiro aos sócios de forma recorrente sem quebrar.",
+        example: "Quando uma companhia mantém dividendos estáveis mesmo em ano difícil, investidores leem isso como sinal de confiança da diretoria no futuro.",
+        alert: "Sinalização (enviar pista ativa para se destacar) é diferente de Assimetria Informacional (o problema de informação desigual em si)."
+      },
+      {
+        id: 9, theoryId: 3, topic: "economia",
+        q: "Como a divulgação voluntária detalhada atua como sinalização?",
+        direct: "Ao abrir espontaneamente metas, fluxos e riscos além do mínimo legal, a boa empresa se diferencia de concorrentes que preferem esconder fragilidades.",
+        example: "Uma companhia publica relatórios trimestrais auditados com detalhamento por filial antes mesmo de a lei exigir, conseguindo empréstimos mais baratos.",
+        alert: "Lembre-se dos autores-chave: Michael Spence (1973) e Stephen Ross (1977)."
+      },
+
+      // 4. Teoria dos Stakeholders
+      {
+        id: 10, theoryId: 4, topic: "sociedade",
+        q: "Quem são os 'stakeholders' segundo R. Edward Freeman (1984)?",
+        direct: "São todos os grupos ou pessoas que podem afetar ou ser afetados pelas atividades da empresa — muito além dos acionistas.",
+        example: "Empregados, clientes, fornecedores, bancos, governo, sindicatos e moradores do entorno da fábrica são stakeholders.",
+        alert: "Pegadinha clássica: 'Shareholder' é apenas o acionista/sócio; 'Stakeholder' inclui todas as partes interessadas."
+      },
+      {
+        id: 11, theoryId: 4, topic: "sociedade",
+        q: "Quais 3 características definem quais stakeholders a empresa atende primeiro (modelo de saliência)?",
+        direct: "Poder (força para pressionar), Legitimidade (direito moral/legal reconhecido) e Urgência (pressa de resolução).",
+        example: "Um sindicato em greve que paralisa a fábrica reúne poder, legitimidade e urgência — tornando-se prioridade imediata da diretoria.",
+        alert: "Guarde a sigla mental P-L-U (Poder, Legitimidade, Urgência) de Mitchell, Agle e Wood (1997)."
+      },
+      {
+        id: 12, theoryId: 4, topic: "sociedade",
+        q: "Qual demonstração contábil brasileira conversa diretamente com a Teoria dos Stakeholders?",
+        direct: "A Demonstração do Valor Adicionado (DVA), pois mostra quanto de riqueza a empresa gerou e como dividiu entre funcionários, governo, credores e sócios.",
+        example: "Na DVA, em vez de olhar só o lucro final do dono, vê-se quanto foi pago em salários e tributos que retornam à sociedade.",
+        alert: "A DRE foca o resultado dos proprietários; a DVA evidencia a distribuição da riqueza para múltiplos stakeholders."
+      },
+
+      // 5. Teoria da Legitimidade
+      {
+        id: 13, theoryId: 5, topic: "sociedade",
+        q: "O que significa o 'contrato social' na Teoria da Legitimidade?",
+        direct: "É um acordo invisível entre empresa e sociedade: a empresa só mantém licença moral para operar se agir conforme os valores sociais vigentes.",
+        example: "Mesmo cumprindo todas as leis escritas, uma empresa pode sofrer boicote se a sociedade considerar suas práticas desumanas ou poluentes.",
+        alert: "Não é um papel assinado em cartório — é uma aceitação social contínua que pode ser perdida rápido."
+      },
+      {
+        id: 14, theoryId: 5, topic: "sociedade",
+        q: "O que acontece quando surge uma 'lacuna de legitimidade' (legitimacy gap)?",
+        direct: "É o choque entre o que a empresa faz e o que a sociedade espera; para fechar essa brecha, a empresa usa divulgação contábil e social para reparar sua imagem.",
+        example: "Após um acidente ambiental, uma mineradora passa a publicar relatórios detalhados de recuperação de rios e projetos sociais.",
+        alert: "Cuidado: na Teoria da Legitimidade, o foco está na percepção pública geral ('sociedade'); na dos Stakeholders, no diálogo com grupos específicos."
+      },
+      {
+        id: 15, theoryId: 5, topic: "sociedade",
+        q: "Qual a diferença entre legitimação substantiva e legitimação simbólica nos relatórios?",
+        direct: "Na substantiva, a empresa muda de fato suas operações e relata isso; na simbólica, muda apenas o discurso ou dá destaque cosmético a pequenas ações.",
+        example: "Trocar de verdade a matriz energética é substantivo; estampar fotos verdes no relatório anual sem reduzir poluição é simbólico (greenwashing).",
+        alert: "Relatórios socioambientais muitas vezes crescem justamente após crises reputacionais — sinal clássico previsto por Deegan e Suchman."
+      },
+
+      // 6. Teoria Institucional
+      {
+        id: 16, theoryId: 6, topic: "sociedade",
+        q: "Por que empresas diferentes acabam adotando práticas contábeis quase iguais (isomorfismo)?",
+        direct: "Porque sofrem pressões institucionais para parecerem modernas e aceitas, e não apenas porque a prática é tecnicamente mais barata.",
+        example: "Várias empresas médias criam comitês de compliance idênticos aos das grandes corporações para ganhar respeito perante bancos.",
+        alert: "Na Teoria Institucional (DiMaggio & Powell), 'eficiência' não explica tudo: busca por aceitação e padrão cultural pesa muito."
+      },
+      {
+        id: 17, theoryId: 6, topic: "sociedade",
+        q: "Qual a diferença entre isomorfismo Coercitivo, Mimético e Normativo?",
+        direct: "Coercitivo vem da lei/regulador; Mimético é copiar líderes quando há dúvida/incerteza; Normativo vem da formação profissional e conselhos de classe.",
+        example: "Seguir normas da CVM é coercitivo; copiar o relatório ESG da líder do setor é mimético; aplicar padrões aprendidos no CRC/universidade é normativo.",
+        alert: "Fácil de lembrar: Coercitivo = obrigação; Mimético = imitação; Normativo = profissão."
+      },
+      {
+        id: 18, theoryId: 6, topic: "sociedade",
+        q: "O que é 'desacoplamento' (decoupling) na Teoria Institucional?",
+        direct: "Acontece quando a empresa adota uma norma ou prática 'no papel' para atender pressões externas, mas na rotina interna continua trabalhando do jeito antigo.",
+        example: "Uma organização aprova um manual moderno de orçamento participativo para exibir na auditoria, mas o diretor continua decidindo tudo sozinho.",
+        alert: "Conceito muito cobrado em provas (Meyer & Rowan): aparência formal separada da prática real."
+      },
+
+      // 7. Teoria da Contingência
+      {
+        id: 19, theoryId: 7, topic: "organizacao",
+        q: "Existe um sistema de contabilidade gerencial perfeito que sirva para toda empresa?",
+        direct: "Não. Segundo a Teoria da Contingência (Otley, 1980), o melhor sistema depende do contexto específico de cada organização.",
+        example: "Um banco gigante precisa de controles rígidos e padronizados; uma startup de software precisa de relatórios semanais rápidos e flexíveis.",
+        alert: "Palavra-chave da teoria: 'Depende' (ou 'Fit'/Ajuste). Se uma questão disser que há um modelo único universal, está errada para essa teoria."
+      },
+      {
+        id: 20, theoryId: 7, topic: "organizacao",
+        q: "Quais fatores 'contingenciais' mais influenciam o desenho da contabilidade de uma empresa?",
+        direct: "Incerteza do ambiente externo, tecnologia usada, porte da empresa, estratégia competitiva e estrutura organizacional.",
+        example: "Se o mercado muda toda semana (alta incerteza), a empresa troca o orçamento anual engessado por revisões mensais (forecast contínuo).",
+        alert: "Não confunda com 'passivo contingente' (risco provável/possível de processo judicial). Aqui, contingência significa condição contextual."
+      },
+      {
+        id: 21, theoryId: 7, topic: "organizacao",
+        q: "O que acontece com os relatórios contábeis quando a estratégia da empresa muda de 'custo baixo' para 'inovação'?",
+        direct: "A contabilidade precisa sair apenas do controle estrito de custo-padrão e incluir indicadores não financeiros de qualidade, tempo e satisfação.",
+        example: "Uma fábrica que passa a vender produtos personalizados adota o Balanced Scorecard e acompanhamento de margem por projeto.",
+        alert: "Quando há desajuste entre estratégia e sistema contábil, o desempenho organizacional cai."
+      },
+
+      // 8. Teoria da Escolha e Utilidade da Informação
+      {
+        id: 22, theoryId: 8, topic: "economia",
+        q: "Para que serve a informação contábil segundo a Teoria da Escolha e Utilidade da Informação?",
+        direct: "Serve como insumo econômico para melhorar decisões sob incerteza, ajudando o usuário a rever expectativas de risco e retorno.",
+        example: "Ao ler a nota explicativa sobre dívidas em dólar, um investidor recalcula a chance de prejuízo cambial antes de comprar ações.",
+        alert: "É a base teórica do paradigma 'Decision-Usefulness' que guia o CPC 00 (Estrutura Conceitual)."
+      },
+      {
+        id: 23, theoryId: 8, topic: "economia",
+        q: "Quando vale a pena exigir ou produzir uma nova informação contábil segundo Demski & Feltham?",
+        direct: "Somente quando o benefício na qualidade da decisão esperada for maior que o custo de gerar, auditar e processar essa informação.",
+        example: "Exigir laudos diários de avaliação a valor justo de cada cadeira do escritório custaria mais caro do que o ganho para qualquer investidor.",
+        alert: "Informação contábil não é de graça: a restrição de 'custo-benefício' é parte central dessa teoria."
+      },
+      {
+        id: 24, theoryId: 8, topic: "economia",
+        q: "Quais duas características qualitativas fundamentais nascem dessa visão de utilidade?",
+        direct: "Relevância (capacidade de fazer diferença na decisão) e Representação Fidedigna (retratar o fenômeno econômico de forma completa, neutra e livre de erro).",
+        example: "Um valor estimado de provisão só é útil se chegar a tempo de influenciar a decisão (relevante) e explicar claramente como foi calculado (fidedigno).",
+        alert: "Sem relevância ou sem fidedignidade, a informação perde utilidade decisória."
+      },
+
+      // 9. Teoria da Informação e Assimetria Informacional
+      {
+        id: 25, theoryId: 9, topic: "economia",
+        q: "O que é Assimetria Informacional no contexto contábil?",
+        direct: "É o desequilíbrio quando quem administra a empresa (insiders) sabe muito mais sobre sua saúde real do que investidores e credores de fora (outsiders).",
+        example: "O diretor financeiro já sabe que um grande cliente não vai pagar, mas o mercado externo ainda não tem essa informação.",
+        alert: "A assimetria nunca é zero, mas demonstrações auditadas e notas claras reduzem muito essa distância."
+      },
+      {
+        id: 26, theoryId: 9, topic: "economia",
+        q: "Qual a diferença entre Seleção Adversa e Risco Moral (Moral Hazard)?",
+        direct: "Seleção Adversa ocorre ANTES do contrato (esconder qualidade ruim); Risco Moral ocorre DEPOIS do contrato (agir com descuido ou oportunismo sem ser visto).",
+        example: "Vender ações de empresa quebrada maquiando o balanço é Seleção Adversa; após pegar o empréstimo, o sócio desviar verba para projeto arriscado é Risco Moral.",
+        alert: "Pegadinha clássica de prova: Seleção Adversa = pré-contratual (ex-ante); Risco Moral = pós-contratual (ex-post)."
+      },
+      {
+        id: 27, theoryId: 9, topic: "economia",
+        q: "O que ensina o 'mercado de limões' de George Akerlof (1970) para o mercado financeiro?",
+        direct: "Se compradores não conseguem distinguir empresas boas de ruins, pagam um preço baixo médio por todas, expulsando as boas empresas do mercado.",
+        example: "Sem auditoria confiável, bancos cobrariam juros altíssimos até de empresas sólidas, pois não saberiam separá-las das mau-pagadoras.",
+        alert: "Por isso transparência contábil protege especialmente as boas empresas, reduzindo seu custo de captação."
+      },
+
+      // 10. Teoria da Estruturação
+      {
+        id: 28, theoryId: 10, topic: "organizacao",
+        q: "O que Anthony Giddens quer dizer com 'dualidade da estrutura'?",
+        direct: "As regras da organização moldam o comportamento das pessoas, mas são as próprias pessoas que mantêm ou transformam essas regras no dia a dia.",
+        example: "O sistema de metas orienta como os gerentes agem, mas ao negociar exceções e novos indicadores, os gerentes também redesenham o sistema.",
+        alert: "Nem a regra manda 100% no humano, nem o humano ignora a regra: ambos se influenciam mutuamente."
+      },
+      {
+        id: 29, theoryId: 10, topic: "organizacao",
+        q: "Quais são as 3 dimensões da estruturação aplicadas à Contabilidade (Macintosh & Scapens)?",
+        direct: "Significação (dar sentido e linguagem), Dominação (controlar recursos e poder) e Legitimação (definir o que é certo ou aceitável).",
+        example: "O orçamento cria termos como 'desvio negativo' (significação), dá ao controller poder sobre verbas (dominação) e justifica cortes ou prêmios (legitimação).",
+        alert: "Lembre do trio: Significar (interpretar), Dominar (mandar/alocar) e Legitimar (julgar certo/errado)."
+      },
+      {
+        id: 30, theoryId: 10, topic: "organizacao",
+        q: "Por que a contabilidade gerencial NÃO é apenas uma ferramenta técnica na Teoria da Estruturação?",
+        direct: "Porque ela é uma prática social viva: participa da linguagem, das relações de autoridade e dos valores morais dentro da empresa.",
+        example: "Quando uma diretoria muda o critério de rateio de custos, altera quem ganha prestígio ou perde orçamento entre os departamentos.",
+        alert: "Autores-chave: Anthony Giddens (sociologia) e Macintosh & Scapens (1990, aplicação contábil)."
+      },
+
+      // 11. Teoria da Divulgação (Disclosure Theory)
+      {
+        id: 31, theoryId: 11, topic: "economia",
+        q: "Qual é o grande dilema estudado pela Teoria da Divulgação (Verrecchia; Dye)?",
+        direct: "Divulgar mais atrai investidores e barateia o crédito, mas também gera custos — inclusive revelar segredos comerciais aos concorrentes.",
+        example: "Uma rede de farmácias quer mostrar crescimento aos acionistas, mas não quer revelar qual bairro exato terá suas próximas lojas.",
+        alert: "Nem sempre transparência máxima voluntária é ótima para a empresa quando existem rivais atentos."
+      },
+      {
+        id: 32, theoryId: 11, topic: "economia",
+        q: "O que são 'custos proprietários' na Teoria da Divulgação?",
+        direct: "São os prejuízos competitivos causados quando concorrentes, fornecedores ou sindicatos usam informações divulgadas pela empresa contra ela.",
+        example: "Publicar voluntariamente a margem de lucro altíssima de um produto inédito pode atrair novos concorrentes imediatamente para aquele nicho.",
+        alert: "'Custo proprietário' NÃO é o salário do contador que faz o relatório; é a perda estratégica de vantagem competitiva."
+      },
+      {
+        id: 33, theoryId: 11, topic: "economia",
+        q: "Por que o mercado costuma desconfiar de quem NÃO divulga informações voluntárias (efeito unraveling)?",
+        direct: "Porque investidores pensam: 'se a notícia fosse boa, a empresa já teria divulgado para valorizar suas ações; se calou, deve haver problema'.",
+        example: "Quando todas as concorrentes divulgam suas projeções trimestrais e uma única empresa fica em silêncio, suas ações tendem a cair.",
+        alert: "Esse silêncio só se sustenta sem punição severa quando o mercado sabe que pode haver altos custos proprietários ou incerteza sobre se o gestor possui a informação."
+      },
+
+      // 12. Teoria Crítica e abordagens político-econômicas
+      {
+        id: 34, theoryId: 12, topic: "critica",
+        q: "Por que a Teoria Crítica afirma que a Contabilidade NÃO é neutra?",
+        direct: "Porque suas regras refletem interesses de grupos com mais poder econômico e político, influenciando quem ganha e quem perde na distribuição da riqueza.",
+        example: "Na DRE tradicional, salários e benefícios dos trabalhadores aparecem como 'despesa a reduzir', enquanto o lucro para o acionista aparece como 'sucesso'.",
+        alert: "Enquanto a Teoria Positiva descreve o mercado como dado natural, a Teoria Crítica questiona as injustiças e ideologias por trás das normas."
+      },
+      {
+        id: 35, theoryId: 12, topic: "critica",
+        q: "O que investigam as abordagens político-econômicas da Contabilidade (Tinker; Cooper & Sherer)?",
+        direct: "Analisam como a contabilidade interage com o Estado, classes sociais, ideologia, privatizações, crises financeiras e conflitos trabalhistas.",
+        example: "Estudar como métricas contábeis de 'eficiência' foram usadas para justificar demissões ou venda de empresas públicas abaixo do valor social.",
+        alert: "A palavra 'crítica' aqui não é reclamar por reclamar: vem da tradição sociológica de revelar relações de poder ocultas."
+      },
+      {
+        id: 36, theoryId: 12, topic: "critica",
+        q: "Como a Teoria Crítica enxerga a ideia de que o lucro mede a 'eficiência pura'?",
+        direct: "Vê como uma construção ideológica, pois o lucro ignora custos sociais e ambientais jogados fora do balanço (como desgaste humano ou poluição).",
+        example: "Uma fábrica pode registrar lucro recorde economizando em segurança do trabalho, transferindo o custo de acidentes para o sistema público de saúde.",
+        alert: "Objetivo pedagógico dessa corrente: estimular uma contabilidade emancipatória e socialmente responsável."
+      },
+
+      // 13. Teoria dos Custos de Transação
+      {
+        id: 37, theoryId: 13, topic: "economia",
+        q: "Segundo Ronald Coase (1937), por que existem empresas em vez de contratarmos tudo avulso no mercado?",
+        direct: "Porque negociar, redigir e fiscalizar contratos no mercado gera 'custos de transação' que muitas vezes ficam menores quando a empresa produz internamente.",
+        example: "É mais barato ter um setor contábil próprio ou contrato fixo do que fazer licitação toda semana para cada lançamento fiscal.",
+        alert: "É a teoria clássica por trás da decisão 'Fazer ou Comprar' (Make or Buy)."
+      },
+      {
+        id: 38, theoryId: 13, topic: "economia",
+        q: "O que é 'especificidade de ativos' (Williamson) e como ela afeta a governança?",
+        direct: "É o grau em que um investimento só serve para aquela parceria específica; quanto maior a especificidade, maior o risco de oportunismo e a necessidade de integração.",
+        example: "Se um fornecedor constrói uma máquina exclusiva para peças da montadora X, ele fica vulnerável se a montadora cortar o preço depois — favorecendo integração vertical.",
+        alert: "Os 3 atributos da transação em Williamson: Especificidade de ativos, Incerteza e Frequência."
+      },
+      {
+        id: 39, theoryId: 13, topic: "economia",
+        q: "Diferencie custos de transação ex-ante de custos ex-post.",
+        direct: "Ex-ante são os gastos antes de fechar o contrato (pesquisa, negociação, redação); ex-post são os gastos depois (acompanhamento, renegociação e disputas).",
+        example: "Pagar advogados para elaborar um contrato complexo de terceirização é ex-ante; auditar faturas e resolver divergências depois é ex-post.",
+        alert: "Não confunda com custo de produção (matéria-prima e mão de obra fabril): custo de transação é o custo de 'fazer o acordo funcionar'."
+      },
+
+      // 14. Teoria da Dependência de Recursos
+      {
+        id: 40, theoryId: 14, topic: "sociedade",
+        q: "Qual é a ideia central da Teoria da Dependência de Recursos (Pfeffer & Salancik, 1978)?",
+        direct: "Nenhuma empresa se basta sozinha: quem controla recursos vitais e escassos de que ela precisa (dinheiro, insumos, licenças) ganha poder sobre suas decisões.",
+        example: "Se 80% do financiamento de uma indústria vem de um único banco internacional, esse banco passa a ditar padrões de relatório e governança.",
+        alert: "Foco diferente da Teoria Institucional: aqui a mudança acontece por dependência material de sobrevivência, não só por imitação."
+      },
+      {
+        id: 41, theoryId: 14, topic: "sociedade",
+        q: "Que estratégias a empresa usa para reduzir a dependência de atores externos?",
+        direct: "Faz alianças estratégicas, fusões, contratos de longo prazo, convida nomes influentes para o conselho (board interlocking) e adapta sua contabilidade.",
+        example: "Uma empresa agrícola cria parceria societária com sua principal fornecedora de fertilizantes ou adota auditoria exigida por compradores europeus.",
+        alert: "Lembre do termo 'board interlocking': conselheiros compartilhados entre empresas para criar pontes e reduzir incertezas de recursos."
+      },
+      {
+        id: 42, theoryId: 14, topic: "sociedade",
+        q: "Como essa teoria explica a melhoria rápida na transparência contábil de empresas que buscam investidores externos?",
+        direct: "Elas adotam padrões mais rigorosos (como IFRS e relatórios ESG) porque precisam atrair e reter o capital controlado por fundos e bancos.",
+        example: "Uma startup passa a ser auditada e publica demonstrativos detalhados para receber aporte de um fundo de venture capital.",
+        alert: "Relatórios contábeis funcionam como passaporte para acessar recursos críticos."
+      },
+
+      // 15. Teoria Comportamental
+      {
+        id: 43, theoryId: 15, topic: "organizacao",
+        q: "O que significa 'racionalidade limitada' (Herbert Simon) na tomada de decisão?",
+        direct: "As pessoas não conseguem analisar todas as opções e dados do mundo perfeitamente por falta de tempo, atenção e capacidade mental.",
+        example: "Ao avaliar 50 fornecedores, o gestor não calcula mil variáveis matemáticas: foca em 4 ou 5 critérios principais e decide.",
+        alert: "O humano não é irracional, mas tem racionalidade LIMITADA — diferente do robô perfeitamente calculista dos modelos econômicos clássicos."
+      },
+      {
+        id: 44, theoryId: 15, topic: "organizacao",
+        q: "O que quer dizer 'satisficing' na Teoria Comportamental?",
+        direct: "Em vez de procurar a solução matematicamente ótima (que custa tempo demais), o decisor escolhe a primeira alternativa 'boa o suficiente' que atinge sua meta.",
+        example: "Um gerente encontra um plano de corte de custos que atinge os 10% pedidos pela diretoria e para de procurar alternativas ainda melhores.",
+        alert: "Satisficing = junção de 'satisfy' (satisfazer) + 'suffice' (ser suficiente)."
+      },
+      {
+        id: 45, theoryId: 15, topic: "organizacao",
+        q: "Como o viés de 'ancoragem' (Kahneman & Tversky) pode prejudicar um auditor ou analista contábil?",
+        direct: "Ele fica preso demais a um número inicial (como o saldo do ano passado) e ajusta pouco sua estimativa mesmo diante de novos indícios de erro ou risco.",
+        example: "O auditor vê que a provisão de inadimplência foi 2% no ano anterior e mantém perto de 2% mesmo após forte aumento de atrasos dos clientes.",
+        alert: "A Pesquisa Contábil Comportamental também alerta para sobrecarga de informação: relatórios longos demais podem piorar decisões."
+      },
+
+      // 16. Teoria da Cultura Organizacional
+      {
+        id: 46, theoryId: 16, topic: "organizacao",
+        q: "Quais são os 3 níveis da cultura organizacional segundo Edgar Schein?",
+        direct: "1) Artefatos (visíveis: layout, código de vestimenta, relatórios); 2) Valores declarados (lemas, missão); e 3) Pressupostos básicos (crenças inconscientes profundas).",
+        example: "A empresa exibe um cartaz de 'Transparência Total' (valor declarado), mas no fundo todos acreditam que admitir erros leva à demissão (pressuposto básico).",
+        alert: "Mudar apenas o software ou manual (artefato) falha se os pressupostos básicos da equipe forem contrários."
+      },
+      {
+        id: 47, theoryId: 16, topic: "organizacao",
+        q: "Quais 4 valores contábeis Sidney Gray (1988) ligou à cultura dos países (Hofstede)?",
+        direct: "Profissionalismo vs. Controle Estatutário; Uniformidade vs. Flexibilidade; Conservadorismo vs. Otimismo; e Sigilo vs. Transparência.",
+        example: "Em culturas com alto medo de incerteza, contadores tendem a preferir regras uniformes rígidas, avaliações conservadoras e menos divulgação aberta (sigilo).",
+        alert: "Mesmo usando a mesma norma IFRS, dois países podem aplicá-la com níveis diferentes de conservadorismo por causa da cultura."
+      },
+      {
+        id: 48, theoryId: 16, topic: "organizacao",
+        q: "Como a cultura organizacional influencia fraudes e controles internos?",
+        direct: "Um clima ético forte e exemplo da liderança ('tone at the top') incentivam relatos corretos; culturas baseadas só em medo e metas agressivas estimulam maquiagem.",
+        example: "Quando diretores punem quem traz más notícias financeiras, funcionários passam a esconder perdas nos lançamentos contábeis.",
+        alert: "Cultura organizacional funciona como um controle informal mais poderoso que muitas regras escritas."
+      },
+
+      // 17. Teoria da Riqueza dos Acionistas
+      {
+        id: 49, theoryId: 17, topic: "economia",
+        q: "Qual deve ser o objetivo número 1 da empresa privada segundo a Teoria da Riqueza dos Acionistas?",
+        direct: "Maximizar o valor econômico de longo prazo pertencente aos acionistas, pois eles assumem o risco residual do negócio.",
+        example: "Cada novo investimento da empresa deve gerar retorno acima do que os sócios ganhariam aplicando o dinheiro em outro ativo de risco parecido.",
+        alert: "O acionista é o 'titular residual': só recebe depois que salários, fornecedores, juros e impostos já foram pagos."
+      },
+      {
+        id: 50, theoryId: 17, topic: "economia",
+        q: "Por que o lucro líquido contábil tradicional não basta para medir criação de riqueza ao acionista?",
+        direct: "Porque o lucro contábil desconta os juros da dívida, mas NÃO desconta o custo de oportunidade do capital próprio investido pelos sócios.",
+        example: "Uma empresa lucrou R$ 100 mil, mas os sócios investiram R$ 2 milhões que renderiam R$ 200 mil no mercado: na verdade houve destruição de valor (EVA negativo).",
+        alert: "Por isso surgiram métricas como EVA (Valor Econômico Agregado) e Fluxo de Caixa Descontado (DCF) — autor-chave: Rappaport."
+      },
+      {
+        id: 51, theoryId: 17, topic: "economia",
+        q: "Qual é a principal crítica feita à Teoria da Riqueza dos Acionistas?",
+        direct: "Quando aplicada de forma distorcida no curto prazo, pode incentivar cortes agressivos em pessoas, qualidade e meio ambiente apenas para subir a ação hoje.",
+        example: "Cortar manutenção preventiva e P&D para inflar o lucro deste trimestre, prejudicando a sobrevivência da empresa em 5 anos.",
+        alert: "Contraste direto em prova: Riqueza dos Acionistas (foco no sócio) vs. Teoria dos Stakeholders (múltiplos públicos)."
+      },
+
+      // 18. Teoria da Contabilidade Social e Ambiental
+      {
+        id: 52, theoryId: 18, topic: "sociedade",
+        q: "O que significa o 'Triple Bottom Line' na Contabilidade Social e Ambiental?",
+        direct: "Avaliar o desempenho da organização em três pilares inseparáveis: Econômico (lucro), Social (pessoas) e Ambiental (planeta).",
+        example: "Uma indústria reporta no mesmo relatório anual seu resultado financeiro, programas de segurança do trabalhador e redução de emissões de CO₂.",
+        alert: "Conceito popularizado por John Elkington (3 Ps: Profit, People, Planet) e ligado a Gray, Owen & Adams."
+      },
+      {
+        id: 53, theoryId: 18, topic: "sociedade",
+        q: "O que são 'externalidades' e qual o papel da Contabilidade Social e Ambiental diante delas?",
+        direct: "São impactos impostos à sociedade ou natureza (como poluição) que não aparecem nos preços normais; essa contabilidade busca medi-los e evidenciá-los.",
+        example: "Se uma fábrica despeja resíduos num rio sem pagar pela despoluição, isso é uma externalidade negativa invisível no balanço comum.",
+        alert: "Hoje o tema ganhou força obrigatória com relatórios GRI, Relato Integrado e as normas IFRS S1 e S2 (sustentabilidade)."
+      },
+      {
+        id: 54, theoryId: 18, topic: "sociedade",
+        q: "Como impactos ambientais entram de fato nos números do Balanço Patrimonial?",
+        direct: "Por meio de provisões e passivos ambientais (obrigações futuras de recuperação), créditos de carbono e testes de recuperabilidade de ativos poluentes.",
+        example: "Ao abrir uma mina, a empresa já reconhece no passivo o custo estimado para reflorestar a área ao fim da exploração.",
+        alert: "Não é apenas 'texto bonito': passivo ambiental certo ou provável afeta diretamente o patrimônio líquido e o resultado."
+      },
+
+      // 19. Teoria Evolucionária
+      {
+        id: 55, theoryId: 19, topic: "critica",
+        q: "Por que Nelson & Winter (1982) comparam rotinas organizacionais a 'genes' na Teoria Evolucionária?",
+        direct: "Porque as rotinas guardam o conhecimento prático de como a empresa trabalha, passando por variação, seleção pelo mercado e retenção ao longo do tempo.",
+        example: "Um escritório contábil testa um novo fluxo digital de fechamento fiscal (variação); como reduz erros e ganha clientes (seleção), adota como padrão (retenção).",
+        alert: "Diferente da visão neoclássica que assume adaptação instantânea e perfeita, aqui a mudança é gradual e baseada em aprendizado prático."
+      },
+      {
+        id: 56, theoryId: 19, topic: "critica",
+        q: "O que significa 'path dependence' (dependência da trajetória) na evolução contábil?",
+        direct: "Significa que as escolhas e práticas que uma empresa ou país adota hoje dependem fortemente da história e das rotinas acumuladas no passado.",
+        example: "Mesmo após adotar normas internacionais, sistemas internos e hábitos de contadores brasileiros mantêm traços da forte tradição fiscal anterior.",
+        alert: "A história importa: não se entende um sistema contábil atual olhando apenas para a regra de hoje."
+      },
+      {
+        id: 57, theoryId: 19, topic: "critica",
+        q: "Como a Teoria Evolucionária explica por que muitas empresas resistem a mudanças bruscas na Contabilidade Gerencial?",
+        direct: "Porque rotinas consolidadas funcionam como memória tácita da equipe e dão estabilidade; substituí-las de uma vez quebra a coordenação interna.",
+        example: "Ao implantar um ERP moderno, os setores continuam usando planilhas paralelas antigas até adaptarem gradualmente suas rotinas.",
+        alert: "Autores centrais: Richard Nelson e Sidney Winter (1982)."
+      }
+    ];
+
+    const STORAGE_KEY = "contabcards_html_state_v1";
+
+    let state = {
+      topic: "all",
+      theoryId: "all",
+      query: "",
+      mode: "flashcard", // "flashcard" | "list"
+      dark: false,
+      masteredIds: [],
+      queueOrder: CARDS.map(c => c.id),
+      currentIdx: 0,
+      flipped: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.masteredIds)) state.masteredIds = parsed.masteredIds;
+        if (typeof parsed.dark === "boolean") state.dark = parsed.dark;
+      } catch (_) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          masteredIds: state.masteredIds,
+          dark: state.dark
+        }));
+      } catch (_) {}
+    }
+
+    // DOM refs
+    const topicChipsEl = document.getElementById("topicChips");
+    const theorySelectEl = document.getElementById("theorySelect");
+    const searchInputEl = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const toggleModeBtn = document.getElementById("toggleModeBtn");
+    const themeBtn = document.getElementById("themeBtn");
+    const resetProgressBtn = document.getElementById("resetProgressBtn");
+    const progressTextEl = document.getElementById("progressText");
+    const progressFillEl = document.getElementById("progressFill");
+
+    const flashcardStageEl = document.getElementById("flashcardStage");
+    const listViewEl = document.getElementById("listView");
+    const flashcardEl = document.getElementById("flashcard");
+    const cardCounterEl = document.getElementById("cardCounter");
+    const queueInfoEl = document.getElementById("queueInfo");
+
+    const frontTopicBadgeEl = document.getElementById("frontTopicBadge");
+    const backTopicBadgeEl = document.getElementById("backTopicBadge");
+    const frontMasteredBadgeEl = document.getElementById("frontMasteredBadge");
+    const frontTheoryNameEl = document.getElementById("frontTheoryName");
+    const backTheoryNameEl = document.getElementById("backTheoryName");
+    const frontQuestionEl = document.getElementById("frontQuestion");
+    const frontCardIdEl = document.getElementById("frontCardId");
+    const backDirectEl = document.getElementById("backDirect");
+    const backExampleEl = document.getElementById("backExample");
+    const backAlertBoxEl = document.getElementById("backAlertBox");
+    const backAlertEl = document.getElementById("backAlert");
+
+    const reviewRowEl = document.getElementById("reviewRow");
+    const reviewAgainBtn = document.getElementById("reviewAgainBtn");
+    const masteredBtn = document.getElementById("masteredBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const flipBtn = document.getElementById("flipBtn");
+    const flipBackBtn = document.getElementById("flipBackBtn");
+
+    function topicLabel(topicId) {
+      return (TOPICS.find(t => t.id === topicId) || { label: "Geral" }).label;
+    }
+
+    function theoryName(theoryId) {
+      return (THEORIES.find(t => t.id === theoryId) || { name: "Teoria" }).name;
+    }
+
+    function getFilteredCards() {
+      const q = state.query.trim().toLowerCase();
+      const cardMap = new Map(CARDS.map(c => [c.id, c]));
+      const ordered = state.queueOrder.map(id => cardMap.get(id)).filter(Boolean);
+
+      return ordered.filter(c => {
+        const matchTopic = state.topic === "all" || c.topic === state.topic;
+        const matchTheory = state.theoryId === "all" || c.theoryId === Number(state.theoryId);
+        if (!matchTopic || !matchTheory) return false;
+        if (!q) return true;
+        const tName = theoryName(c.theoryId).toLowerCase();
+        return (
+          c.q.toLowerCase().includes(q) ||
+          c.direct.toLowerCase().includes(q) ||
+          c.example.toLowerCase().includes(q) ||
+          (c.alert && c.alert.toLowerCase().includes(q)) ||
+          tName.includes(q)
+        );
+      });
+    }
+
+    function renderFilters() {
+      topicChipsEl.innerHTML = "";
+      TOPICS.forEach(t => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (state.topic === t.id ? " active" : "");
+        btn.textContent = t.label;
+        btn.onclick = () => {
+          state.topic = t.id;
+          state.theoryId = "all";
+          theorySelectEl.value = "all";
+          state.currentIdx = 0;
+          state.flipped = false;
+          render();
+        };
+        topicChipsEl.appendChild(btn);
+      });
+
+      const currentVal = theorySelectEl.value;
+      theorySelectEl.innerHTML = '<option value="all">Todas as 19 teorias</option>';
+      THEORIES.filter(th => state.topic === "all" || th.topic === state.topic).forEach(th => {
+        const opt = document.createElement("option");
+        opt.value = String(th.id);
+        opt.textContent = th.name;
+        theorySelectEl.appendChild(opt);
+      });
+      if ([...theorySelectEl.options].some(o => o.value === currentVal)) {
+        theorySelectEl.value = currentVal;
+      }
+    }
+
+    function renderProgress() {
+      const total = CARDS.length;
+      const done = state.masteredIds.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      progressTextEl.textContent = `${done} de ${total} cards dominados (${pct}%)`;
+      progressFillEl.style.width = `${pct}%`;
+    }
+
+    function renderTheme() {
+      document.body.classList.toggle("dark", state.dark);
+      themeBtn.textContent = state.dark ? "☀️ Modo Claro" : "🌙 Modo Escuro";
+    }
+
+    function renderFlashcard(cards) {
+      if (cards.length === 0) {
+        flashcardStageEl.style.display = "none";
+        listViewEl.style.display = "grid";
+        listViewEl.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhum flashcard encontrado</h3>
+            <p>Tente outro termo na busca ou limpe os filtros de tópico.</p>
+          </div>`;
+        return;
+      }
+
+      if (state.currentIdx >= cards.length) state.currentIdx = cards.length - 1;
+      if (state.currentIdx < 0) state.currentIdx = 0;
+
+      const card = cards[state.currentIdx];
+      const isMastered = state.masteredIds.includes(card.id);
+      const tLabel = topicLabel(card.topic);
+      const tName = theoryName(card.theoryId);
+
+      cardCounterEl.textContent = `Card ${state.currentIdx + 1} de ${cards.length}`;
+      const pendingCount = cards.filter(c => !state.masteredIds.includes(c.id)).length;
+      queueInfoEl.textContent = `Restantes sem domínio: ${pendingCount}`;
+
+      frontTopicBadgeEl.textContent = tLabel;
+      backTopicBadgeEl.textContent = tLabel;
+      frontMasteredBadgeEl.style.display = isMastered ? "inline-flex" : "none";
+      frontTheoryNameEl.textContent = tName;
+      backTheoryNameEl.textContent = tName;
+      frontQuestionEl.textContent = card.q;
+      frontCardIdEl.textContent = `#${String(card.id).padStart(2, "0")}`;
+      backDirectEl.textContent = card.direct;
+      backExampleEl.textContent = card.example;
+
+      if (card.alert) {
+        backAlertBoxEl.style.display = "block";
+        backAlertEl.textContent = card.alert;
+      } else {
+        backAlertBoxEl.style.display = "none";
+      }
+
+      flashcardEl.classList.toggle("flipped", state.flipped);
+      reviewRowEl.classList.toggle("hidden", !state.flipped);
+      flipBtn.textContent = state.flipped ? "Virar p/ Frente (Espaço)" : "Virar Card (Espaço)";
+      prevBtn.disabled = state.currentIdx === 0;
+      nextBtn.disabled = state.currentIdx >= cards.length - 1;
+    }
+
+    function renderListView(cards) {
+      if (cards.length === 0) {
+        listViewEl.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhum card corresponde ao filtro</h3>
+            <p>Limpe a busca ou escolha outro eixo temático.</p>
+          </div>`;
+        return;
+      }
+
+      listViewEl.innerHTML = "";
+      cards.forEach(card => {
+        const isMastered = state.masteredIds.includes(card.id);
+        const el = document.createElement("article");
+        el.className = "list-card";
+        el.innerHTML = `
+          <div class="list-card-header">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <span class="badge badge-topic">${topicLabel(card.topic)}</span>
+              <span style="font-size:0.86rem;font-weight:700;color:var(--accent);">${theoryName(card.theoryId)}</span>
+            </div>
+            <button type="button" class="chip ${isMastered ? "active" : ""}" data-toggle-master="${card.id}">
+              ${isMastered ? "✓ Dominado" : "Marcar como dominado"}
+            </button>
+          </div>
+          <h3 class="list-question">${card.q}</h3>
+          <div class="back-blocks">
+            <div class="answer-block direct">
+              <div class="block-title">1. Resposta Direta</div>
+              <p class="block-text">${card.direct}</p>
+            </div>
+            <div class="answer-block example">
+              <div class="block-title">2. Na Prática (Exemplo)</div>
+              <p class="block-text">${card.example}</p>
+            </div>
+            ${card.alert ? `
+              <div class="answer-block alert">
+                <div class="block-title">3. Ponto de Atenção / Pegadinha</div>
+                <p class="block-text">${card.alert}</p>
+              </div>` : ""}
+          </div>
+        `;
+        el.querySelector("[data-toggle-master]").addEventListener("click", () => {
+          toggleMastered(card.id);
+        });
+        listViewEl.appendChild(el);
+      });
+    }
+
+    function render() {
+      renderTheme();
+      renderProgress();
+      renderFilters();
+      clearSearchBtn.classList.toggle("visible", state.query.length > 0);
+
+      const cards = getFilteredCards();
+      if (state.mode === "flashcard") {
+        flashcardStageEl.style.display = "block";
+        listViewEl.style.display = "none";
+        toggleModeBtn.textContent = "📋 Resumo Rápido";
+        renderFlashcard(cards);
+      } else {
+        flashcardStageEl.style.display = "none";
+        listViewEl.style.display = "grid";
+        toggleModeBtn.textContent = "🃏 Modo Flashcard";
+        renderListView(cards);
+      }
+    }
+
+    function flipCard() {
+      state.flipped = !state.flipped;
+      renderFlashcard(getFilteredCards());
+    }
+
+    function goNext() {
+      const cards = getFilteredCards();
+      if (state.currentIdx < cards.length - 1) {
+        state.currentIdx++;
+        state.flipped = false;
+        renderFlashcard(cards);
+      }
+    }
+
+    function goPrev() {
+      if (state.currentIdx > 0) {
+        state.currentIdx--;
+        state.flipped = false;
+        renderFlashcard(getFilteredCards());
+      }
+    }
+
+    function toggleMastered(cardId) {
+      if (state.masteredIds.includes(cardId)) {
+        state.masteredIds = state.masteredIds.filter(id => id !== cardId);
+      } else {
+        state.masteredIds = [...state.masteredIds, cardId];
+      }
+      saveState();
+      render();
+    }
+
+    function markMasteredCurrent() {
+      const cards = getFilteredCards();
+      const card = cards[state.currentIdx];
+      if (!card) return;
+      if (!state.masteredIds.includes(card.id)) {
+        state.masteredIds = [...state.masteredIds, card.id];
+        saveState();
+      }
+      state.flipped = false;
+      if (state.currentIdx < cards.length - 1) state.currentIdx++;
+      render();
+    }
+
+    function sendCurrentToQueueEnd() {
+      const cards = getFilteredCards();
+      const card = cards[state.currentIdx];
+      if (!card) return;
+      state.masteredIds = state.masteredIds.filter(id => id !== card.id);
+      state.queueOrder = [...state.queueOrder.filter(id => id !== card.id), card.id];
+      state.flipped = false;
+      saveState();
+      render();
+    }
+
+    // Events
+    flashcardEl.addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      flipCard();
+    });
+
+    flipBtn.addEventListener("click", flipCard);
+    flipBackBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      flipCard();
+    });
+    nextBtn.addEventListener("click", goNext);
+    prevBtn.addEventListener("click", goPrev);
+    masteredBtn.addEventListener("click", markMasteredCurrent);
+    reviewAgainBtn.addEventListener("click", sendCurrentToQueueEnd);
+
+    toggleModeBtn.addEventListener("click", () => {
+      state.mode = state.mode === "flashcard" ? "list" : "flashcard";
+      render();
+    });
+
+    themeBtn.addEventListener("click", () => {
+      state.dark = !state.dark;
+      saveState();
+      renderTheme();
+    });
+
+    resetProgressBtn.addEventListener("click", () => {
+      state.masteredIds = [];
+      state.queueOrder = CARDS.map(c => c.id);
+      state.currentIdx = 0;
+      state.flipped = false;
+      saveState();
+      render();
+    });
+
+    searchInputEl.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      state.currentIdx = 0;
+      state.flipped = false;
+      render();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      state.query = "";
+      searchInputEl.value = "";
+      state.currentIdx = 0;
+      state.flipped = false;
+      render();
+      searchInputEl.focus();
+    });
+
+    theorySelectEl.addEventListener("change", (e) => {
+      state.theoryId = e.target.value;
+      state.currentIdx = 0;
+      state.flipped = false;
+      render();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      const inInput = tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA";
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        searchInputEl.focus();
+        searchInputEl.select();
+        return;
+      }
+
+      if (inInput) {
+        if (e.key === "Escape") document.activeElement.blur();
+        return;
+      }
+
+      if (state.mode !== "flashcard") return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        flipCard();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goNext();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goPrev();
+      }
+    });
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>

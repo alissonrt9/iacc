@@ -1,0 +1,6 @@
+{
+  "name": "ContabCards",
+  "description": "App de estudos, resumos e flashcards sobre as 19 teorias científicas da Contabilidade.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
