@@ -54,13 +54,10 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          if [ -f gradle/wrapper/gradle-wrapper.jar ] && [ -f gradlew ]; then
-            sed -i 's/\r$//' gradlew
-            chmod +x gradlew
-            ./gradlew :app:assembleDebug --no-daemon --stacktrace
-          else
-            gradle :app:assembleDebug --no-daemon --stacktrace
-          fi
+          java -version
+          echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
+          ls -la "${ANDROID_HOME:-/usr/local/lib/android/sdk}/platforms" || true
+          gradle :app:assembleDebug --no-daemon --console=plain --stacktrace
 
       - name: Upload ContabCards APK
         uses: actions/upload-artifact@v6
